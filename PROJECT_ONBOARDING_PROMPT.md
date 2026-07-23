@@ -199,6 +199,8 @@ Before proposing any implementation:
 
 Do not write or modify application source code until the user approves.
 
+**For ongoing daily work** after onboarding, use [DAILY_OPS.md](DAILY_OPS.md) and the prompts in [prompts/](prompts/).
+
 ---
 
 ## Evidence Citation Format

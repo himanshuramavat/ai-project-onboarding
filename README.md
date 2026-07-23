@@ -1,29 +1,32 @@
 # AI Project Onboarding
 
-[![Release](https://img.shields.io/github/v/release/HimanshuRamavat/ai-project-onboarding)](https://github.com/HimanshuRamavat/ai-project-onboarding/releases)
+[![Release](https://img.shields.io/github/v/release/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A **tool-agnostic standard** for helping AI coding assistants reconstruct project context before making changes.
+A **tool-agnostic standard** for helping AI coding assistants reconstruct project context before making changes — and stay aligned during everyday development.
 
 Works with Cursor, Claude Code, Aider, Cline, Roo Code, Gemini CLI, OpenAI Codex, and future agents.
 
-## Demo (60 seconds)
+## Demo (~90 seconds)
 
-Goal: in a target repo, the agent produces two durable artifacts **before** touching source code:
+**First time (onboard once):**
 
-- `AI_PROJECT_CONTEXT_REPORT.md` (detailed, evidence-cited)
-- `AI_PROJECT_MEMORY.md` (compact, durable)
+0. Install (one command): `curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash`
+1. Tell the agent: *"Follow `.ai-onboarding/PROJECT_ONBOARDING_PROMPT.md`. Write `AI_PROJECT_CONTEXT_REPORT.md` and `AI_PROJECT_MEMORY.md`. Do not change source code."*
+2. Review the artifacts, then approve implementation.
 
-Copy/paste prompt:
+**Every day after that:**
 
-1. Copy [PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md) into your target project root (or paste it into a new AI chat).
-2. Tell the agent: “Follow `PROJECT_ONBOARDING_PROMPT.md` for this repo. Write/refresh `AI_PROJECT_CONTEXT_REPORT.md` and `AI_PROJECT_MEMORY.md`. Do not change source code.”
-3. Review the artifacts, then instruct the agent to proceed with implementation.
+1. Open [DAILY_OPS.md](DAILY_OPS.md) (or `.ai-onboarding/DAILY_OPS.md`) and pick a prompt.
+2. **Start work:** paste [prompts/START_TASK.md](prompts/START_TASK.md) (or [FIX_BUG.md](prompts/FIX_BUG.md) for bugs) → review plan → say *"Proceed"*.
+3. **Before merge:** paste [prompts/PREPARE_PR.md](prompts/PREPARE_PR.md) → get PR summary and test plan.
+4. **End of day:** paste [prompts/CLOSE_SESSION.md](prompts/CLOSE_SESSION.md) → refresh `AI_PROJECT_MEMORY.md`.
 
-See example outputs:
+Example outputs:
 
 - [Universal example](examples/universal-example.md)
 - [Next.js web example](examples/web-example-nextjs.md)
+- [TYPO3 example](examples/typo3-example.md)
 
 ## Works for Any Stack
 
@@ -36,32 +39,56 @@ Commonly used with:
 - **Python** (FastAPI/Django/CLI)
 - And any other stack with a filesystem + git history
 
-See the **“Stack Add-ons (Optional)”** section inside [PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md) for quick stack-specific discovery checklists.
+See the **"Stack Add-ons (Optional)"** section inside [PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md) for quick stack-specific discovery checklists.
 
 ## The Problem
 
-Every new AI session starts cold. Assistants miss architecture decisions, conventions, active work, and risk areas — then propose changes that break things.
+Every new AI session starts cold. Assistants miss architecture decisions, conventions, active work, and risk areas — then propose changes that break things. Even after onboarding, memory goes stale without a daily loop.
 
 ## The Solution
 
 This repository provides:
 
-1. **[PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md)** — A production-ready prompt that guides any AI agent through systematic context recovery
-2. **[templates/](templates/)** — Reusable templates for project truth files and AI-generated outputs
-3. **[examples/](examples/)** — Sample outputs showing evidence-driven analysis
+1. **[PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md)** — Cold-start prompt for systematic context recovery
+2. **[DAILY_OPS.md](DAILY_OPS.md)** — Cheatsheet for everyday prompts (start task, fix bug, prepare PR, close session)
+3. **[prompts/](prompts/)** — Copy-paste daily workflow prompts
+4. **[templates/](templates/)** — Reusable templates for project truth files and AI-generated outputs
+5. **[examples/](examples/)** — Sample outputs showing evidence-driven analysis
 
 ## Quickstart
 
-### Option A: Copy the prompt into your project
+### Option A: One command (recommended)
 
-1. Copy [PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md) into your project root (or paste its contents into a new AI chat).
-2. Start a fresh AI session in your project and paste the prompt.
-3. Let the agent complete all phases and produce:
-   - `AI_PROJECT_CONTEXT_REPORT.md` (detailed, evidence-cited)
-   - `AI_PROJECT_MEMORY.md` (compact, durable)
-4. Review the outputs, then ask the agent to proceed with implementation.
+From your project directory:
 
-### Option B: Bootstrap persistent project context
+```bash
+curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash
+```
+
+This installs everything into `.ai-onboarding/` (15 files: prompts, templates, examples).
+
+Other variants:
+
+```bash
+# Install into a specific project
+curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash -s -- --target /path/to/my-app
+
+# Install directly into project root (no subfolder)
+curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash -s -- --root
+
+# From a local clone of this repo
+./install.sh --target /path/to/my-app
+```
+
+Then onboard once and use [DAILY_OPS.md](DAILY_OPS.md) for daily work.
+
+### Option B: Onboard once, then use Daily Ops (manual copy)
+
+1. Copy [PROJECT_ONBOARDING_PROMPT.md](PROJECT_ONBOARDING_PROMPT.md) into your project root (or paste into a new AI chat).
+2. Run onboarding → get `AI_PROJECT_CONTEXT_REPORT.md` and `AI_PROJECT_MEMORY.md`.
+3. For daily work, open [DAILY_OPS.md](DAILY_OPS.md) and paste the matching prompt.
+
+### Option C: Bootstrap persistent project context
 
 Copy templates into your project and fill them in over time:
 
@@ -72,61 +99,68 @@ cp templates/PROJECT_CONTEXT.md.template ./PROJECT_CONTEXT.md
 
 Keep `PROJECT_CONTEXT.md` updated as the human-maintained source of truth. AI agents should read it before making changes.
 
-### Option C: Use as a submodule or reference
+### Option D: Use as a submodule or reference
 
 Add this repo as a reference in your team docs:
 
 ```bash
-git submodule add https://github.com/HimanshuRamavat/ai-project-onboarding.git .ai-onboarding
+git submodule add https://github.com/himanshuramavat/ai-project-onboarding.git .ai-onboarding
 ```
 
-Point new team members and AI sessions to `.ai-onboarding/PROJECT_ONBOARDING_PROMPT.md`.
+Point new team members and AI sessions to `.ai-onboarding/DAILY_OPS.md`.
 
 ## Repository Structure
 
 ```text
 ai-project-onboarding/
 ├── README.md
-├── PROJECT_ONBOARDING_PROMPT.md    # Drop-in prompt for any AI agent
+├── install.sh                      # One-command installer
+├── PROJECT_ONBOARDING_PROMPT.md    # Cold-start onboarding prompt
+├── DAILY_OPS.md                    # Daily cheatsheet: which prompt when
 ├── CONTRIBUTING.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── prompts/
+│   ├── START_TASK.md               # Scope and plan before coding
+│   ├── FIX_BUG.md                  # Reproduce, root cause, fix plan
+│   ├── PREPARE_PR.md               # PR summary and test plan
+│   └── CLOSE_SESSION.md            # Refresh memory at session end
 ├── templates/
 │   ├── CLAUDE.md.template          # Agent operating rules
 │   ├── PROJECT_CONTEXT.md.template # Human-maintained project truth
 │   ├── AI_PROJECT_CONTEXT_REPORT.md.template
-│   └── AI_PROJECT_MEMORY.md.template
+│   ├── AI_PROJECT_MEMORY.md.template
+│   ├── TASK_BRIEF.md.template
+│   └── SESSION_NOTES.md.template
 └── examples/
     ├── universal-example.md        # Generic project walkthrough
-    └── web-example-nextjs.md       # Next.js web app example
+    ├── web-example-nextjs.md       # Next.js web app example
+    └── typo3-example.md            # TYPO3 Composer + DDEV example
 ```
 
 ## Recommended Workflow
 
 ```mermaid
 flowchart TD
-    start[New AI session] --> prompt[Paste PROJECT_ONBOARDING_PROMPT]
-    prompt --> phase1[Discover context sources]
-    phase1 --> phase2[Map architecture]
-    phase2 --> phase3[Recover git history]
-    phase3 --> phase4[Find WIP and debt]
-    phase4 --> phase5[Infer conventions]
-    phase5 --> phase6[Risk analysis]
-    phase6 --> report[Write AI_PROJECT_CONTEXT_REPORT.md]
-    report --> memory[Write AI_PROJECT_MEMORY.md]
-    memory --> gate{User approves?}
-    gate -->|Yes| implement[Proceed to implementation]
-    gate -->|No| refine[Refine context artifacts]
+    onboard[Onboard once] --> memory[AI_PROJECT_MEMORY.md exists]
+    memory --> pick[Open DAILY_OPS.md]
+    pick --> start[START_TASK or FIX_BUG]
+    start --> gate{User approves?}
+    gate -->|Yes| implement[Implement]
+    gate -->|No| refine[Refine task brief]
     refine --> gate
+    implement --> pr[PREPARE_PR]
+    pr --> close[CLOSE_SESSION]
+    close --> pick
 ```
 
 ## Usage Notes by Tool
 
 | Tool | How to use |
 | ---- | ---------- |
-| **Cursor** | Paste prompt in Agent/Chat mode; agent can read files and git history |
-| **Claude Code** | Paste prompt at session start; reference `CLAUDE.md` if present |
-| **Aider** | Add prompt to `.aider.conf.yml` or paste at session start |
+| **Cursor** | Paste prompts in Agent/Chat mode; agent can read files and git history |
+| **Claude Code** | Paste at session start; reference `CLAUDE.md` if present |
+| **Aider** | Paste at session start or add key prompts to project docs |
 | **Cline / Roo Code** | Paste prompt; ensure file read and git access are enabled |
 | **Any CLI agent** | Paste prompt; verify the agent can read repo files before proceeding |
 
@@ -136,11 +170,14 @@ flowchart TD
 | -------- | ------- | -------- | ------ |
 | `AI_PROJECT_CONTEXT_REPORT.md` | Detailed analysis with evidence citations | Human review, audits, onboarding | Long |
 | `AI_PROJECT_MEMORY.md` | Compact durable context for future sessions | AI agents | Short |
+| `TASK_BRIEF.md` | Scoped plan for one task | Human + AI during work | Medium |
+| `SESSION_NOTES.md` | Handoff notes at session end | Human + next session | Short |
 
 ## Examples
 
 - [Universal example](examples/universal-example.md) — Generic small project
 - [Next.js web example](examples/web-example-nextjs.md) — Typical React/Next.js conventions and risks
+- [TYPO3 example](examples/typo3-example.md) — Daily Ops on a Composer + DDEV TYPO3 site
 
 ## Contributing
 

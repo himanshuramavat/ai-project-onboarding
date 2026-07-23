@@ -5,6 +5,8 @@ Thank you for helping improve the universal AI project onboarding standard.
 ## What We Accept
 
 - Improvements to `PROJECT_ONBOARDING_PROMPT.md`
+- New or improved daily prompts in `prompts/`
+- Improvements to `DAILY_OPS.md`
 - New or improved templates in `templates/`
 - New examples in `examples/` (must be minimal and tool-agnostic)
 - Documentation fixes in `README.md` and related files
@@ -19,7 +21,7 @@ Thank you for helping improve the universal AI project onboarding standard.
 
 ## How to Contribute
 
-1. Fork the repository and create a branch from `main`.
+1. Fork the repository and create a branch from `master`.
 2. Make your changes following the standards below.
 3. Update `CHANGELOG.md` under `[Unreleased]` if the change is user-facing.
 4. Open a pull request using the PR template.

@@ -5,7 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2026-06-16
+## [1.0.0] - 2026-07-23
+
+### Added
+
+- One-command installer (`install.sh`) — copies prompts, templates, and examples into `.ai-onboarding/`
+- Daily Ops cheatsheet (`DAILY_OPS.md`) — which prompt to use for everyday work
+- Daily workflow prompts in `prompts/`:
+  - `START_TASK.md` — scope and plan before coding
+  - `FIX_BUG.md` — reproduce, root cause, minimal fix plan
+  - `PREPARE_PR.md` — PR summary, test plan, risk notes
+  - `CLOSE_SESSION.md` — refresh `AI_PROJECT_MEMORY.md` at session end
+- Templates: `TASK_BRIEF.md.template`, `SESSION_NOTES.md.template`
+- TYPO3 Daily Ops example (`examples/typo3-example.md`)
+
+### Changed
+
+- README: full lifecycle demo (~90 seconds), Daily Ops quickstart, updated structure and workflow diagram
+- `PROJECT_ONBOARDING_PROMPT.md` Phase 8: points to `DAILY_OPS.md` for ongoing work
+- CONTRIBUTING: branch reference `main` → `master`; daily prompts in scope
+
+## [0.1.0] - 2026-07-22
 
 ### Added
 
@@ -16,4 +36,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository documentation: README, CONTRIBUTING, SECURITY
 - GitHub issue and pull request templates
 
-[0.1.0]: https://github.com/HimanshuRamavat/ai-project-onboarding/releases/tag/v0.1.0
+[1.0.0]: https://github.com/himanshuramavat/ai-project-onboarding/releases/tag/v1.0.0
+[0.1.0]: https://github.com/himanshuramavat/ai-project-onboarding/releases/tag/v0.1.0
