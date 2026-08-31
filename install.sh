@@ -13,6 +13,7 @@ RAW_BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
 TARGET_DIR=""
 INSTALL_INTO=".ai-onboarding"
 INSTALL_TO_ROOT=false
+AGENT="none"
 INCLUDE_EXAMPLES=true
 
 usage() {
@@ -26,6 +27,7 @@ Options:
   --target DIR      Project directory (default: current directory)
   --into DIR        Subfolder inside target (default: .ai-onboarding)
   --root            Install directly into target root (no subfolder)
+  --agent AGENT      AI tool selection: claude | cursor | both | none
   --no-examples     Skip copying examples/
   -h, --help        Show this help
 
@@ -50,11 +52,28 @@ while [[ $# -gt 0 ]]; do
     --target)   TARGET_DIR="${2:-}"; shift 2 ;;
     --into)     INSTALL_INTO="${2:-}"; shift 2 ;;
     --root)     INSTALL_TO_ROOT=true; shift ;;
+    --agent)    AGENT="${2:-}"; shift 2 ;;
     --no-examples) INCLUDE_EXAMPLES=false; shift ;;
     -h|--help)  usage; exit 0 ;;
     *)          err "unknown option: $1 (use --help)" ;;
   esac
 done
+
+# Handle interactive tool selection if --agent was not specified
+if [[ "$AGENT" == "none" ]]; then
+  if [[ -t 0 ]]; then
+    printf "Which AI tool(s) do you use?\n[1] Claude Code\n[2] Cursor\n[3] Both\n[4] Skip\nSelection: "
+    read -r choice
+    case "$choice" in
+      1) AGENT="claude" ;;
+      2) AGENT="cursor" ;;
+      3) AGENT="both" ;;
+      *) AGENT="none" ;;
+    esac
+  else
+    log "Non-interactive shell detected. Skipping agent skill installation. Use --agent [claude|cursor|both] to opt in."
+  fi
+fi
 
 SCRIPT_PATH="${BASH_SOURCE[0]:-}"
 SCRIPT_DIR=""
@@ -80,6 +99,7 @@ mkdir -p "$DEST"
 FILES=(
   PROJECT_ONBOARDING_PROMPT.md
   DAILY_OPS.md
+  AGENTS.md
 )
 PROMPT_FILES=(
   prompts/START_TASK.md
@@ -101,6 +121,12 @@ EXAMPLE_FILES=(
   examples/typo3-example.md
 )
 
+POINTER_FILES=(
+  "CLAUDE.md"
+  ".cursorrules"
+  "GEMINI.md"
+)
+
 ALL_FILES=("${FILES[@]}" "${PROMPT_FILES[@]}" "${TEMPLATE_FILES[@]}")
 if $INCLUDE_EXAMPLES; then
   ALL_FILES+=("${EXAMPLE_FILES[@]}")
@@ -118,6 +144,11 @@ copy_file() {
   mkdir -p "$dest_dir"
   dest="${DEST}/${rel}"
 
+  if [[ -f "$dest" ]]; then
+    log "Skipping $rel: file already exists at $dest. Please merge manually."
+    return 0
+  fi
+
   if $is_local_repo; then
     src="${SCRIPT_DIR}/${rel}"
     [[ -f "$src" ]] || err "missing local file: $src"
@@ -132,6 +163,77 @@ log "Installing to ${DEST}"
 for rel in "${ALL_FILES[@]}"; do
   copy_file "$rel"
 done
+
+for ptr in "${POINTER_FILES[@]}"; do
+  dest="${DEST}/${ptr}"
+  if [[ -f "$dest" ]]; then
+    log "Skipping $ptr: file already exists. Please merge manually."
+  else
+    printf "See AGENTS.md." > "$dest"
+  fi
+done
+
+# Agent skill installation
+if [[ "$AGENT" == "claude" || "$AGENT" == "both" ]]; then
+  log "Installing Claude Code skills..."
+  CLAUDE_SKILLS_DEST="${DEST}/.claude/skills"
+  mkdir -p "$CLAUDE_SKILLS_DEST"
+
+  if $is_local_repo; then
+    # Copy local skills directory
+    cp -r "${SCRIPT_DIR}/.claude/skills/"* "$CLAUDE_SKILLS_DEST/"
+  else
+    # Fetch skills from remote
+    # Note: curl doesn't do recursive dir copies, so we iterate the known skills
+    for skill in start-task fix-bug prepare-pr close-session; do
+      mkdir -p "$CLAUDE_SKILLS_DEST/$skill"
+      curl -fsSL "${RAW_BASE}/.claude/skills/$skill/SKILL.md" -o "$CLAUDE_SKILLS_DEST/$skill/SKILL.md"
+    done
+  fi
+fi
+
+if [[ "$AGENT" == "cursor" || "$AGENT" == "both" ]]; then
+  log "Installing Cursor rules..."
+  CURSOR_RULES_DEST="${DEST}/.cursor/rules"
+  mkdir -p "$CURSOR_RULES_DEST"
+
+  for skill in start-task fix-bug prepare-pr close-session; do
+    # Source the content from local or remote
+    if $is_local_repo; then
+      src_file="${SCRIPT_DIR}/.claude/skills/$skill/SKILL.md"
+    else
+      src_file=$(mktemp)
+      curl -fsSL "${RAW_BASE}/.claude/skills/$skill/SKILL.md" -o "$src_file"
+    fi
+
+    # Extract description from YAML frontmatter
+    # Format: description: Triggers when...
+    desc=$(grep "description:" "$src_file" | sed 's/^description: //' | sed 's/^"//;s/"$//;s/^'\''//;s/'\''$//')
+
+    # Extract body (everything after the first ---)
+    # Use sed to delete from first line to the second ---
+    body=$(sed '1,/---/d' "$src_file" | sed '1,/---/d')
+
+    # Adjust phrasing for Cursor @-mention
+    body=$(echo "$body" | sed "s/activates automatically/invoked via @-mention (e.g., @$skill)/g")
+    body=$(echo "$body" | sed "s/paste this/invoke @$skill/")
+
+    # Write .mdc file
+    cat <<EOF > "${CURSOR_RULES_DEST}/${skill}.mdc"
+---
+description: ${desc}
+alwaysApply: false
+---
+
+This rule is invoked via @${skill} to help with the corresponding workflow.
+
+${body}
+EOF
+
+    [[ "$src_file" == /tmp/* ]] && rm "$src_file"
+  done
+fi
+
 
 log "Done. Installed $((${#ALL_FILES[@]})) files."
 

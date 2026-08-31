@@ -65,7 +65,12 @@ From your project directory:
 curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash
 ```
 
-This installs everything into `.ai-onboarding/` (15 files: prompts, templates, examples).
+This installs everything into `.ai-onboarding/` (16 files: prompts, templates, examples).
+
+To install specific AI agent skills (e.g. for Claude Code or Cursor), use the `--agent` flag:
+```bash
+curl -fsSL .../install.sh | bash -s -- --agent both
+```
 
 Other variants:
 

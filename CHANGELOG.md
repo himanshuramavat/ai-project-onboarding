@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-08-31
+
+### Added
+- **Canonical context model** — `AGENTS.md` now serves as the tool-agnostic source of truth for agent rules.
+- **Agent Skills** — daily-ops prompts migrated to `.claude/skills/` for auto-activation in Claude Code.
+- **Cursor Rule Generation** — `install.sh` now generates `.cursor/rules/*.mdc` workflows based on skill source.
+- **Tool-specific installation** — added `--agent` flag to `install.sh` and interactive tool selection.
+- **Memory staleness check** — `close-session` now includes shell logic to detect when `AGENTS.md` is outdated.
+
+### Changed
+- **Pointer-based configs** — `CLAUDE.md`, `.cursorrules`, and `GEMINI.md` are now thin pointers to `AGENTS.md`.
+- **Installer safety** — `install.sh` now prevents overwriting existing `AGENTS.md` or pointer files.
+- **README** — updated Quickstart to include agent selection.
+
 ## [1.0.0] - 2026-07-23
 
 ### Added
