@@ -1,0 +1,1 @@
+[.[] | .assets[]? | select(.name == "install.sh") | .download_count] | add // 0

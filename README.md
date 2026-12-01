@@ -1,7 +1,11 @@
 # AI Project Onboarding
 
 [![Release](https://img.shields.io/github/v/release/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/releases)
+[![GitHub stars](https://img.shields.io/github/stars/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/forks)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**Usage stats:** [docs/STATISTICS.md](docs/STATISTICS.md) (stars, clones, release `install.sh` downloads — updated weekly).
 
 A **tool-agnostic standard** for helping AI coding assistants reconstruct project context before making changes — and stay aligned during everyday development.
 
@@ -11,7 +15,7 @@ Works with Cursor, Claude Code, Aider, Cline, Roo Code, Gemini CLI, OpenAI Codex
 
 **First time (onboard once):**
 
-0. Install (one command): `curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash`
+0. Install (one command): `curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash`
 1. Tell the agent: *"Follow `.ai-onboarding/PROJECT_ONBOARDING_PROMPT.md`. Write `AI_PROJECT_CONTEXT_REPORT.md` and `AI_PROJECT_MEMORY.md`. Do not change source code."*
 2. Review the artifacts, then approve implementation.
 
@@ -62,24 +66,25 @@ This repository provides:
 From your project directory:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash
+curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash
 ```
 
-This installs everything into `.ai-onboarding/` (16 files: prompts, templates, examples).
+This installs everything into `.ai-onboarding/` (prompts, templates, examples, optional agent skills). **Use this release URL** so installs appear in [repository statistics](docs/STATISTICS.md). A `raw.githubusercontent.com` URL still works but is **not** counted as a release download.
 
 To install specific AI agent skills (e.g. for Claude Code or Cursor), use the `--agent` flag:
+
 ```bash
-curl -fsSL .../install.sh | bash -s -- --agent both
+curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash -s -- --agent both
 ```
 
 Other variants:
 
 ```bash
 # Install into a specific project
-curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash -s -- --target /path/to/my-app
+curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash -s -- --target /path/to/my-app
 
 # Install directly into project root (no subfolder)
-curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash -s -- --root
+curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash -s -- --root
 
 # From a local clone of this repo
 ./install.sh --target /path/to/my-app

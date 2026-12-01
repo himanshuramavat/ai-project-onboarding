@@ -1,0 +1,37 @@
+name: Update repository statistics
+
+on:
+  schedule:
+    # Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate docs/STATISTICS.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          chmod +x scripts/update-repository-stats.sh
+          ./scripts/update-repository-stats.sh docs/STATISTICS.md
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet docs/STATISTICS.md; then
+            echo "No statistics changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/STATISTICS.md
+          git commit -m "chore: update repository statistics"
+          git push

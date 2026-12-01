@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-01
+
+### Added
+
+- **Repository statistics** — weekly GitHub Action updates [docs/STATISTICS.md](docs/STATISTICS.md) (stars, forks, 14-day clone/view traffic, release `install.sh` download totals).
+- **Release workflow** — pushing a `v*.*.*` tag publishes a GitHub Release with `install.sh` attached (proxies install counts).
+
+### Changed
+
+- **Recommended install URL** — use `releases/latest/download/install.sh` instead of `raw.githubusercontent.com` so downloads are tracked.
+- README badges for stars/forks and link to statistics.
+
 ## [2.0.0] - 2026-08-31
 
 ### Added
@@ -50,5 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Repository documentation: README, CONTRIBUTING, SECURITY
 - GitHub issue and pull request templates
 
+[2.1.0]: https://github.com/himanshuramavat/ai-project-onboarding/releases/tag/v2.1.0
+[2.0.0]: https://github.com/himanshuramavat/ai-project-onboarding/releases/tag/v2.0.0
 [1.0.0]: https://github.com/himanshuramavat/ai-project-onboarding/releases/tag/v1.0.0
 [0.1.0]: https://github.com/himanshuramavat/ai-project-onboarding/releases/tag/v0.1.0

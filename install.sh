@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Install ai-project-onboarding into a target project (one command).
-# Usage:
+# Usage (recommended — counted in GitHub release download stats):
+#   curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash
+# Fallback (not counted as a release download):
 #   curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash
-#   curl -fsSL ... | bash -s -- --target /path/to/project
 #   ./install.sh --target /path/to/project
 set -euo pipefail
 
 REPO="himanshuramavat/ai-project-onboarding"
 BRANCH="master"
 RAW_BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
+RELEASE_INSTALL_URL="https://github.com/${REPO}/releases/latest/download/install.sh"
 
 TARGET_DIR=""
 INSTALL_INTO=".ai-onboarding"
@@ -31,11 +33,11 @@ Options:
   --no-examples     Skip copying examples/
   -h, --help        Show this help
 
-One-liner (from any machine):
-  curl -fsSL https://raw.githubusercontent.com/himanshuramavat/ai-project-onboarding/master/install.sh | bash
+One-liner (recommended — release download is tracked):
+  curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash
 
 With options:
-  curl -fsSL .../install.sh | bash -s -- --target /path/to/my-app
+  curl -fsSL https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh | bash -s -- --target /path/to/my-app
 
 After install:
   1. cd into your project

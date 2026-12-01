@@ -26,6 +26,21 @@ Thank you for helping improve the universal AI project onboarding standard.
 3. Update `CHANGELOG.md` under `[Unreleased]` if the change is user-facing.
 4. Open a pull request using the PR template.
 
+## Publishing a release
+
+Tagged releases attach `install.sh` as a downloadable asset (used for install statistics). From `master` after updating `CHANGELOG.md`:
+
+```bash
+git tag v2.1.0
+git push origin v2.1.0
+```
+
+`.github/workflows/release.yml` creates the GitHub Release and uploads `install.sh`. Point users at:
+
+`https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh`
+
+Weekly (or on demand), `.github/workflows/update-repository-stats.yml` refreshes [docs/STATISTICS.md](docs/STATISTICS.md).
+
 ## Standards
 
 ### Prompts and Templates
