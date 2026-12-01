@@ -16,9 +16,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Generate docs/STATISTICS.md
+      - name: Generate statistics, history, and chart
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           chmod +x scripts/update-repository-stats.sh
@@ -26,12 +27,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet docs/STATISTICS.md; then
+          git add docs/STATISTICS.md docs/stats/
+          if git diff --staged --quiet; then
             echo "No statistics changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/STATISTICS.md
           git commit -m "chore: update repository statistics"
           git push

@@ -39,7 +39,9 @@ git push origin v2.1.0
 
 `https://github.com/himanshuramavat/ai-project-onboarding/releases/latest/download/install.sh`
 
-Weekly (or on demand), `.github/workflows/update-repository-stats.yml` refreshes [docs/STATISTICS.md](docs/STATISTICS.md).
+Weekly (or on demand), `.github/workflows/update-repository-stats.yml` refreshes [docs/STATISTICS.md](docs/STATISTICS.md), appends [docs/stats/history.csv](docs/stats/history.csv), and regenerates [docs/stats/usage.svg](docs/stats/usage.svg).
+
+14-day clone and view counts need a `STATS_TOKEN` repository secret. Create a PAT with access to this repo (classic `repo` scope, or a fine-grained token that can read traffic), add it as `STATS_TOKEN`, then re-run **Update repository statistics**. The default `GITHUB_TOKEN` can update stars, forks, and release download counts, but GitHub does not let it call the traffic API.
 
 ## Standards
 

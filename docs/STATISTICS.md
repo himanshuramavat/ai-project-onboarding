@@ -2,8 +2,12 @@
 
 > **Auto-generated.** Do not edit by hand. Updated by [`.github/workflows/update-repository-stats.yml`](../.github/workflows/update-repository-stats.yml).
 
-**Last updated:** 2026-12-01 07:35 UTC  
+**Last updated:** 2026-12-01 07:45 UTC  
 **Repository:** [himanshuramavat/ai-project-onboarding](https://github.com/himanshuramavat/ai-project-onboarding)
+
+[![Usage statistics](stats/usage.svg)](stats/usage.svg)
+
+Weekly snapshots are stored in [`stats/history.csv`](stats/history.csv) and rendered to the chart above (stars, 14-day clones/views, and cumulative `install.sh` release downloads).
 
 ## Summary
 
@@ -18,9 +22,9 @@
 | Unique cloners (14d) | — |
 | Page views (14d) | — |
 | Unique visitors (14d) | — |
-| Last push to default branch | 2026-12-01T07:33:58Z |
+| Last push to default branch | 2026-12-01T07:35:53Z |
 
-GitHub retains clone and view traffic for the **last 14 days** only.
+Clone/view traffic requires authentication. In GitHub Actions, set a `STATS_TOKEN` repository secret (a PAT with access to this repo; classic `repo` scope, or a fine-grained token that can read traffic). The default `GITHUB_TOKEN` cannot call the traffic API.
 
 ## Install downloads (proxy)
 
@@ -44,6 +48,7 @@ Raw `raw.githubusercontent.com` installs are **not** counted by GitHub.
 ## Maintainer notes
 
 - Full traffic charts: GitHub → **Insights → Traffic** (repo admins).
-- Refresh this file manually: `GITHUB_TOKEN=... ./scripts/update-repository-stats.sh`
+- 14-day clone/view totals in this file and the chart need a `STATS_TOKEN` repository secret. The default Actions `GITHUB_TOKEN` cannot call the traffic API.
+- Refresh this file manually: `STATS_TOKEN=...` (or `GITHUB_TOKEN=...`) `./scripts/update-repository-stats.sh`
 - Create a release (uploads `install.sh`): push a version tag, e.g. `git tag v2.1.0 && git push origin v2.1.0` (see [`.github/workflows/release.yml`](../.github/workflows/release.yml)).
 

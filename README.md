@@ -3,9 +3,10 @@
 [![Release](https://img.shields.io/github/v/release/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/releases)
 [![GitHub stars](https://img.shields.io/github/stars/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/himanshuramavat/ai-project-onboarding)](https://github.com/himanshuramavat/ai-project-onboarding/forks)
+[![install.sh downloads](https://img.shields.io/github/downloads/himanshuramavat/ai-project-onboarding/total?label=install.sh%20downloads)](https://github.com/himanshuramavat/ai-project-onboarding/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Usage stats:** [docs/STATISTICS.md](docs/STATISTICS.md) (stars, clones, release `install.sh` downloads — updated weekly).
+[![Usage statistics](docs/stats/usage.svg)](docs/STATISTICS.md)
 
 A **tool-agnostic standard** for helping AI coding assistants reconstruct project context before making changes — and stay aligned during everyday development.
 

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Usage chart** — weekly workflow appends a dated row to [docs/stats/history.csv](docs/stats/history.csv) and renders a theme-aware [docs/stats/usage.svg](docs/stats/usage.svg) (stars, 14-day clones/views, unique cloners, and cumulative `install.sh` downloads). The README embeds the chart and an `install.sh` downloads badge.
+
+### Fixed
+
+- Traffic totals in [docs/STATISTICS.md](docs/STATISTICS.md) no longer render as "—" when the traffic API is missing a `clones`/`views` array. Documented that the default Actions `GITHUB_TOKEN` cannot read GitHub traffic; set a `STATS_TOKEN` PAT secret for 14-day clone/view data.
+
 ## [2.1.0] - 2026-12-01
 
 ### Added
