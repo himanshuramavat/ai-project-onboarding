@@ -2,7 +2,7 @@
 
 > **Auto-generated.** Do not edit by hand. Updated by [`.github/workflows/update-repository-stats.yml`](../.github/workflows/update-repository-stats.yml).
 
-**Last updated:** 2026-12-01 10:26 UTC  
+**Last updated:** 2026-12-01 10:34 UTC  
 **Repository:** [himanshuramavat/ai-project-onboarding](https://github.com/himanshuramavat/ai-project-onboarding)
 
 [![Usage statistics](stats/usage.svg)](stats/usage.svg)
@@ -18,13 +18,13 @@ Weekly snapshots are stored in [`stats/history.csv`](stats/history.csv) and rend
 | Watchers | 0 |
 | Open issues | 0 |
 | `install.sh` release downloads (all releases) | 3 |
-| Git clones (14d) | — |
-| Unique cloners (14d) | — |
-| Page views (14d) | — |
-| Unique visitors (14d) | — |
-| Last push to default branch | 2026-12-01T07:52:08Z |
+| Git clones (14d) | 5 |
+| Unique cloners (14d) | 5 |
+| Page views (14d) | 7 |
+| Unique visitors (14d) | 7 |
+| Last push to default branch | 2026-12-01T10:26:17Z |
 
-Clone/view traffic is unavailable with the current token (the default Actions `GITHUB_TOKEN` cannot access this endpoint). Add a `STATS_TOKEN` repository secret — a PAT with access to this repo (classic `repo` scope, or a fine-grained token that can read traffic) — and re-run the workflow.
+GitHub retains clone and view traffic for the **last 14 days** only.
 
 ## Install downloads (proxy)
 

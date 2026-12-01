@@ -33,7 +33,7 @@
   <rect class="bg" x="0" y="0" width="100%" height="100%" rx="12"/>
   <rect class="border" x="0.5" y="0.5" width="879" height="699" rx="12" stroke-width="1"/>
   <text class="fg" x="24" y="40" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Usage statistics</text>
-  <text class="muted" x="24" y="60" font-size="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">himanshuramavat/ai-project-onboarding  ·  updated 2026-12-01 10:26 UTC</text>
+  <text class="muted" x="24" y="60" font-size="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">himanshuramavat/ai-project-onboarding  ·  updated 2026-12-01 10:34 UTC</text>
   <clipPath id="kpi-stars"><rect x="24.00" y="88" width="158.40" height="62" rx="8"/></clipPath>
   <g clip-path="url(#kpi-stars)"><rect class="border-fill" x="24.00" y="88" width="158.40" height="62" rx="8" stroke-width="1"/><rect class="s-stars" x="24.00" y="88" width="158.40" height="4"/></g>
   <rect class="border" x="24.00" y="88" width="158.40" height="62" rx="8" stroke-width="1"/>
@@ -42,17 +42,17 @@
   <clipPath id="kpi-clones_14d"><rect x="192.40" y="88" width="158.40" height="62" rx="8"/></clipPath>
   <g clip-path="url(#kpi-clones_14d)"><rect class="border-fill" x="192.40" y="88" width="158.40" height="62" rx="8" stroke-width="1"/><rect class="s-clones_14d" x="192.40" y="88" width="158.40" height="4"/></g>
   <rect class="border" x="192.40" y="88" width="158.40" height="62" rx="8" stroke-width="1"/>
-  <text class="fg" x="204.40" y="120" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">n/a</text>
+  <text class="fg" x="204.40" y="120" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
   <text class="muted" x="204.40" y="138" font-size="11" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Clones</text>
   <clipPath id="kpi-unique_cloners_14d"><rect x="360.80" y="88" width="158.40" height="62" rx="8"/></clipPath>
   <g clip-path="url(#kpi-unique_cloners_14d)"><rect class="border-fill" x="360.80" y="88" width="158.40" height="62" rx="8" stroke-width="1"/><rect class="s-unique_cloners_14d" x="360.80" y="88" width="158.40" height="4"/></g>
   <rect class="border" x="360.80" y="88" width="158.40" height="62" rx="8" stroke-width="1"/>
-  <text class="fg" x="372.80" y="120" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">n/a</text>
+  <text class="fg" x="372.80" y="120" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
   <text class="muted" x="372.80" y="138" font-size="11" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Unique cloners</text>
   <clipPath id="kpi-views_14d"><rect x="529.20" y="88" width="158.40" height="62" rx="8"/></clipPath>
   <g clip-path="url(#kpi-views_14d)"><rect class="border-fill" x="529.20" y="88" width="158.40" height="62" rx="8" stroke-width="1"/><rect class="s-views_14d" x="529.20" y="88" width="158.40" height="4"/></g>
   <rect class="border" x="529.20" y="88" width="158.40" height="62" rx="8" stroke-width="1"/>
-  <text class="fg" x="541.20" y="120" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">n/a</text>
+  <text class="fg" x="541.20" y="120" font-size="20" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">7</text>
   <text class="muted" x="541.20" y="138" font-size="11" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Views</text>
   <clipPath id="kpi-install_downloads"><rect x="697.60" y="88" width="158.40" height="62" rx="8"/></clipPath>
   <g clip-path="url(#kpi-install_downloads)"><rect class="border-fill" x="697.60" y="88" width="158.40" height="62" rx="8" stroke-width="1"/><rect class="s-install_downloads" x="697.60" y="88" width="158.40" height="4"/></g>
@@ -70,17 +70,35 @@
   <text class="muted" x="50" y="197.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
   <circle class="s-stars" cx="456.00" cy="214.00" r="4"/>
   <text class="fg" x="24" y="266" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Clones (14d)</text>
-  <text class="fg" x="856" y="266" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">n/a</text>
+  <text class="fg" x="856" y="266" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
   <rect class="plot" x="56" y="280" width="800" height="50" rx="2"/>
-  <text class="muted" x="456.00" y="309.00" font-size="11" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">No traffic data yet</text>
+  <line class="grid" x1="56" y1="330.00" x2="856" y2="330.00" stroke-width="1"/>
+  <text class="muted" x="50" y="333.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">0</text>
+  <line class="grid" x1="56" y1="305.00" x2="856" y2="305.00" stroke-width="1"/>
+  <text class="muted" x="50" y="308.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
+  <line class="grid" x1="56" y1="280.00" x2="856" y2="280.00" stroke-width="1"/>
+  <text class="muted" x="50" y="283.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">10</text>
+  <circle class="s-clones_14d" cx="456.00" cy="305.00" r="4"/>
   <text class="fg" x="24" y="352" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Unique cloners (14d)</text>
-  <text class="fg" x="856" y="352" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">n/a</text>
+  <text class="fg" x="856" y="352" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
   <rect class="plot" x="56" y="366" width="800" height="50" rx="2"/>
-  <text class="muted" x="456.00" y="395.00" font-size="11" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">No traffic data yet</text>
+  <line class="grid" x1="56" y1="416.00" x2="856" y2="416.00" stroke-width="1"/>
+  <text class="muted" x="50" y="419.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">0</text>
+  <line class="grid" x1="56" y1="391.00" x2="856" y2="391.00" stroke-width="1"/>
+  <text class="muted" x="50" y="394.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
+  <line class="grid" x1="56" y1="366.00" x2="856" y2="366.00" stroke-width="1"/>
+  <text class="muted" x="50" y="369.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">10</text>
+  <circle class="s-unique_cloners_14d" cx="456.00" cy="391.00" r="4"/>
   <text class="fg" x="24" y="438" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">Views (14d)</text>
-  <text class="fg" x="856" y="438" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">n/a</text>
+  <text class="fg" x="856" y="438" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">7</text>
   <rect class="plot" x="56" y="452" width="800" height="50" rx="2"/>
-  <text class="muted" x="456.00" y="481.00" font-size="11" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">No traffic data yet</text>
+  <line class="grid" x1="56" y1="502.00" x2="856" y2="502.00" stroke-width="1"/>
+  <text class="muted" x="50" y="505.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">0</text>
+  <line class="grid" x1="56" y1="477.00" x2="856" y2="477.00" stroke-width="1"/>
+  <text class="muted" x="50" y="480.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">5</text>
+  <line class="grid" x1="56" y1="452.00" x2="856" y2="452.00" stroke-width="1"/>
+  <text class="muted" x="50" y="455.50" font-size="9" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">10</text>
+  <circle class="s-views_14d" cx="456.00" cy="467.00" r="4"/>
   <text class="fg" x="24" y="524" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">install.sh downloads</text>
   <text class="fg" x="856" y="524" font-size="13" font-weight="600" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">3</text>
   <rect class="plot" x="56" y="538" width="800" height="50" rx="2"/>
