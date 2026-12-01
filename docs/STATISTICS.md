@@ -2,7 +2,7 @@
 
 > **Auto-generated.** Do not edit by hand. Updated by [`.github/workflows/update-repository-stats.yml`](../.github/workflows/update-repository-stats.yml).
 
-**Last updated:** 2026-12-01 07:31 UTC  
+**Last updated:** 2026-12-01 07:35 UTC  
 **Repository:** [himanshuramavat/ai-project-onboarding](https://github.com/himanshuramavat/ai-project-onboarding)
 
 ## Summary
@@ -18,9 +18,9 @@
 | Unique cloners (14d) | — |
 | Page views (14d) | — |
 | Unique visitors (14d) | — |
-| Last push to default branch | 2026-09-01T03:59:11Z |
+| Last push to default branch | 2026-12-01T07:33:58Z |
 
-Clone/view traffic requires `GITHUB_TOKEN` (set automatically in GitHub Actions).
+GitHub retains clone and view traffic for the **last 14 days** only.
 
 ## Install downloads (proxy)
 
@@ -36,6 +36,7 @@ Raw `raw.githubusercontent.com` installs are **not** counted by GitHub.
 
 | Tag | Published | `install.sh` downloads |
 | --- | --------- | -----------------------: |
+| v2.1.0 | 2026-12-01 | 0 |
 | v2.0.0 | 2026-09-01 | 0 |
 | v1.0.0 | 2026-07-23 | 0 |
 | v0.1.0 | 2026-07-22 | 0 |
