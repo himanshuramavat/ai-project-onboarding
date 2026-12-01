@@ -2,7 +2,7 @@
 
 > **Auto-generated.** Do not edit by hand. Updated by [`.github/workflows/update-repository-stats.yml`](../.github/workflows/update-repository-stats.yml).
 
-**Last updated:** 2026-12-01 07:45 UTC  
+**Last updated:** 2026-12-01 10:26 UTC  
 **Repository:** [himanshuramavat/ai-project-onboarding](https://github.com/himanshuramavat/ai-project-onboarding)
 
 [![Usage statistics](stats/usage.svg)](stats/usage.svg)
@@ -13,18 +13,18 @@ Weekly snapshots are stored in [`stats/history.csv`](stats/history.csv) and rend
 
 | Metric | Value |
 | ------ | -----: |
-| GitHub stars | 2 |
+| GitHub stars | 3 |
 | Forks | 0 |
 | Watchers | 0 |
 | Open issues | 0 |
-| `install.sh` release downloads (all releases) | 0 |
+| `install.sh` release downloads (all releases) | 3 |
 | Git clones (14d) | — |
 | Unique cloners (14d) | — |
 | Page views (14d) | — |
 | Unique visitors (14d) | — |
-| Last push to default branch | 2026-12-01T07:35:53Z |
+| Last push to default branch | 2026-12-01T07:52:08Z |
 
-Clone/view traffic requires authentication. In GitHub Actions, set a `STATS_TOKEN` repository secret (a PAT with access to this repo; classic `repo` scope, or a fine-grained token that can read traffic). The default `GITHUB_TOKEN` cannot call the traffic API.
+Clone/view traffic is unavailable with the current token (the default Actions `GITHUB_TOKEN` cannot access this endpoint). Add a `STATS_TOKEN` repository secret — a PAT with access to this repo (classic `repo` scope, or a fine-grained token that can read traffic) — and re-run the workflow.
 
 ## Install downloads (proxy)
 
@@ -40,7 +40,7 @@ Raw `raw.githubusercontent.com` installs are **not** counted by GitHub.
 
 | Tag | Published | `install.sh` downloads |
 | --- | --------- | -----------------------: |
-| v2.1.0 | 2026-12-01 | 0 |
+| v2.1.0 | 2026-12-01 | 3 |
 | v2.0.0 | 2026-09-01 | 0 |
 | v1.0.0 | 2026-07-23 | 0 |
 | v0.1.0 | 2026-07-22 | 0 |
