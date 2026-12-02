@@ -2,7 +2,7 @@
 
 > **Auto-generated.** Do not edit by hand. Updated by [`.github/workflows/update-repository-stats.yml`](../.github/workflows/update-repository-stats.yml).
 
-**Last updated:** 2026-12-01 10:34 UTC  
+**Last updated:** 2026-12-02 13:52 UTC  
 **Repository:** [himanshuramavat/ai-project-onboarding](https://github.com/himanshuramavat/ai-project-onboarding)
 
 [![Usage statistics](stats/usage.svg)](stats/usage.svg)
@@ -17,12 +17,12 @@ Weekly snapshots are stored in [`stats/history.csv`](stats/history.csv) and rend
 | Forks | 0 |
 | Watchers | 0 |
 | Open issues | 0 |
-| `install.sh` release downloads (all releases) | 3 |
-| Git clones (14d) | 5 |
-| Unique cloners (14d) | 5 |
-| Page views (14d) | 7 |
+| `install.sh` release downloads (all releases) | 5 |
+| Git clones (14d) | 34 |
+| Unique cloners (14d) | 22 |
+| Page views (14d) | 51 |
 | Unique visitors (14d) | 7 |
-| Last push to default branch | 2026-12-01T10:26:17Z |
+| Last push to default branch | 2026-12-01T10:34:25Z |
 
 GitHub retains clone and view traffic for the **last 14 days** only.
 
@@ -40,7 +40,7 @@ Raw `raw.githubusercontent.com` installs are **not** counted by GitHub.
 
 | Tag | Published | `install.sh` downloads |
 | --- | --------- | -----------------------: |
-| v2.1.0 | 2026-12-01 | 3 |
+| v2.1.0 | 2026-12-01 | 5 |
 | v2.0.0 | 2026-09-01 | 0 |
 | v1.0.0 | 2026-07-23 | 0 |
 | v0.1.0 | 2026-07-22 | 0 |
